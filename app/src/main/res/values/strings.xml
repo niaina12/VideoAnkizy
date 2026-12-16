@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Video Ankizy</string>
+    <string name="empty_msg">Tsy mbola misy video 🌈\n\nRay aman-dreny: tsindrio elaela ny ⚙️ eo ambony ankavanana mba hanampy video.</string>
+    <string name="timeup_msg">Vita ny fotoana!\nHatory sy hitsahatra kely isika. Mandra-pihaona!\n\nRay aman-dreny: tsindrio elaela ny ⚙️</string>
+    <string name="parent_title">Toeran\'ny ray aman-dreny</string>
+    <string name="child_name">Anaran\'ny zaza (hiarahaba azy)</string>
+    <string name="time_limit">Fetran\'ny fotoana isan\'andro</string>
+    <string name="auto_next">Handeha ho azy ny video manaraka</string>
+    <string name="add_videos">➕ Hampiditra video avy amin\'ny findainao</string>
+    <string name="my_videos">Ny video nampidirina (tsindrio raha hamafa)</string>
+    <string name="save">✅ Tahiry sy averina hijery</string>
+    <string name="assets_hint">Torohevitra: azonao apetraka ao amin\'ny app/src/main/assets/videos/ koa ny video (mp4) alohan\'ny fanamboarana ny APK.</string>
+</resources>

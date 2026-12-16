@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_main">
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <TextView
+        android:id="@+id/emptyView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:padding="32dp"
+        android:text="@string/empty_msg"
+        android:textColor="#4E342E"
+        android:textSize="26sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/greeting"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="48dp"
+        android:background="@drawable/bg_pill"
+        android:paddingHorizontal="28dp"
+        android:paddingVertical="12dp"
+        android:textColor="#E65100"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="28dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnPrev"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_margin="12dp"
+            android:background="@drawable/bg_round"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="⬆️"
+            android:textSize="40sp" />
+
+        <TextView
+            android:id="@+id/btnNext"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_margin="12dp"
+            android:background="@drawable/bg_round"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="⬇️"
+            android:textSize="40sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/purple"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="😴🌙⭐"
+            android:textSize="64sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="@string/timeup_msg"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp" />
+    </LinearLayout>
+
+    <!-- Bokotra ho an'ny ray aman-dreny: tsindrio elaela + fanontaniana ho an'ny olon-dehibe -->
+    <TextView
+        android:id="@+id/btnParent"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="12dp"
+        android:alpha="0.3"
+        android:gravity="center"
+        android:text="⚙️"
+        android:textSize="24sp" />
+</FrameLayout>

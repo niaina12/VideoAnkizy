@@ -9,7 +9,7 @@ data class KidVideo(val id: String, val uri: Uri, val title: String, val deletab
 
 /**
  * Ny video rehetra dia ao amin'ny findaina (offline):
- *  - assets/videos/*.mp4  : atambatra miaraka amin'ny APK
+ *  - assets/videos (mp4)  : atambatra miaraka amin'ny APK
  *  - filesDir/videos/     : nampidirin'ny ray aman-dreny (adika ao anaty application)
  */
 object VideoRepository {

@@ -8,7 +8,10 @@ import androidx.recyclerview.widget.RecyclerView
 import mg.kidstv.app.databinding.ItemVideoBinding
 
 /** Pejy iray isaky ny video (scroll mitsangana). Loko malefaka miovaova isaky ny pejy. */
-class VideoAdapter(private val videos: List<KidVideo>) :
+class VideoAdapter(
+    private val videos: List<KidVideo>,
+    private val onTap: () -> Unit
+) :
     RecyclerView.Adapter<VideoAdapter.VH>() {
 
     var player: ExoPlayer? = null
@@ -22,8 +25,11 @@ class VideoAdapter(private val videos: List<KidVideo>) :
         Color.parseColor("#E8D9FF")
     )
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        VH(ItemVideoBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
+        val vh = VH(ItemVideoBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+        vh.b.playerView.setOnClickListener { onTap() } // tsindrio = pause / play
+        return vh
+    }
 
     override fun onBindViewHolder(h: VH, position: Int) {
         h.b.root.setBackgroundColor(palette[position % palette.size])

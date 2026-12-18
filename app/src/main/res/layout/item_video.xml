@@ -8,10 +8,6 @@
         android:id="@+id/playerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="108dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="170dp"
-        app:resize_mode="fit"
+        app:resize_mode="zoom"
         app:use_controller="false" />
 </FrameLayout>

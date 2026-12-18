@@ -26,7 +26,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var b: ActivityMainBinding
     private lateinit var prefs: Prefs
     private var player: ExoPlayer? = null
-    private var videos = listOf<KidVideo>()
+    private var pool = listOf<KidVideo>()              // ny video rehetra misy
+    private val videos = mutableListOf<KidVideo>()    // filaharana aleatoire mitombo tsy tapaka
     private var adapter: VideoAdapter? = null
     private var current = 0
 
@@ -51,6 +52,10 @@ class MainActivity : AppCompatActivity() {
         prefs = Prefs(this)
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            window.attributes.layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        }
         hideSystemBars()
 
         // Tsy afaka mivoaka amin'ny bokotra "Back" ny zaza
@@ -62,9 +67,6 @@ class MainActivity : AppCompatActivity() {
         b.pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) { playAt(position) }
         })
-
-        b.btnNext.setOnClickListener { goTo(if (current + 1 < videos.size) current + 1 else 0) }
-        b.btnPrev.setOnClickListener { goTo(if (current > 0) current - 1 else videos.size - 1) }
 
         b.btnParent.setOnLongClickListener {
             ParentGate.ask(this) { parentLauncher.launch(Intent(this, ParentActivity::class.java)) }
@@ -95,7 +97,7 @@ class MainActivity : AppCompatActivity() {
             addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(state: Int) {
                     if (state == Player.STATE_ENDED) {
-                        if (videos.size > 1 && prefs.autoNext) goTo((current + 1) % videos.size)
+                        if (pool.size > 1 && prefs.autoNext) goTo(current + 1)
                         else { seekTo(0); play() } // video tokana => averina
                     }
                 }
@@ -106,26 +108,63 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadVideos() {
         val fresh = VideoRepository.load(this)
-        val changed = adapter == null || fresh.map { it.id } != videos.map { it.id }
-        videos = fresh
-        b.emptyView.visibility = if (videos.isEmpty()) View.VISIBLE else View.GONE
-        b.btnPrev.visibility = if (videos.size > 1) View.VISIBLE else View.GONE
-        b.btnNext.visibility = if (videos.size > 1) View.VISIBLE else View.GONE
+        val changed = adapter == null || fresh.map { it.id } != pool.map { it.id }
+        pool = fresh
+        b.emptyView.visibility = if (pool.isEmpty()) View.VISIBLE else View.GONE
         if (changed) {
-            adapter = VideoAdapter(videos)
+            videos.clear()
+            extendSeq(notify = false)
+            adapter = VideoAdapter(videos) { togglePlay() }
             b.pager.adapter = adapter
             current = 0
         }
         b.pager.post { playAt(current.coerceAtMost((videos.size - 1).coerceAtLeast(0))) }
     }
 
+    /**
+     * Manampy video vaovao amin'ny faran'ny filaharana, amin'ny filaharana SOLOFO (aleatoire).
+     * Ny video rehetra dia miseho indray mandeha isaky ny "boucle", ary tsy mitovy
+     * amin'ny teo aloha ny voalohany amin'ny boucle vaovao.
+     */
+    private fun extendSeq(notify: Boolean) {
+        if (pool.isEmpty()) return
+        var batch = pool.shuffled()
+        if (pool.size > 1 && videos.isNotEmpty() && batch.first().id == videos.last().id) {
+            batch = batch.drop(1) + batch.first()
+        }
+        val start = videos.size
+        videos.addAll(batch)
+        if (notify) adapter?.notifyItemRangeInserted(start, batch.size)
+    }
+
     private fun goTo(i: Int) { b.pager.setCurrentItem(i, true) }
+
+    /** Tsindrio ny efijery: pause; tsindrio indray: play. */
+    private fun togglePlay() {
+        val p = player ?: return
+        if (timeUp || videos.isEmpty()) return
+        b.tapIcon.animate().cancel()
+        if (p.isPlaying || (p.playWhenReady && p.playbackState == Player.STATE_BUFFERING)) {
+            p.pause()
+            b.tapIcon.text = "⏸️"
+            b.tapIcon.alpha = 0.9f // mijanona hita mandra-pamerenana
+        } else {
+            if (p.playbackState == Player.STATE_ENDED) p.seekTo(0)
+            p.play()
+            b.tapIcon.text = "▶️"
+            b.tapIcon.alpha = 0.9f
+            b.tapIcon.animate().alpha(0f).setStartDelay(500).setDuration(400).start()
+        }
+    }
 
     private fun playAt(pos: Int) {
         val p = player ?: return
         if (videos.isEmpty() || pos !in videos.indices) return
         current = pos
+        if (pos >= videos.size - 3) b.pager.post { extendSeq(notify = true) }
         attach(pos)
+        b.tapIcon.animate().cancel()
+        b.tapIcon.alpha = 0f
         if (timeUp) return
         p.setMediaItem(MediaItem.fromUri(videos[pos].uri))
         p.prepare()
